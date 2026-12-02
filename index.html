@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Shopping</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f6fa;
+    color: #222;
+}
+
+/* Header */
+header {
+    background: #172554;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #facc15;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #facc15;
+}
+
+/* Hero */
+.hero {
+    min-height: 400px;
+    padding: 70px 8%;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(120deg, #dbeafe, #ede9fe);
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    color: #172554;
+    margin-bottom: 15px;
+}
+
+.hero h2 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.shop-btn {
+    display: inline-block;
+    background: #172554;
+    color: white;
+    padding: 13px 28px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.shop-btn:hover {
+    background: #f59e0b;
+}
+
+/* Search */
+.search-section {
+    text-align: center;
+    padding: 45px 15px;
+}
+
+.search-section h2 {
+    margin-bottom: 20px;
+    color: #172554;
+}
+
+.search-section input {
+    width: 65%;
+    max-width: 400px;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.search-section button {
+    padding: 13px 22px;
+    background: #172554;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Categories */
+.categories {
+    padding: 35px 7%;
+    text-align: center;
+}
+
+.categories h2,
+.featured h2 {
+    color: #172554;
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+.category-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 20px;
+}
+
+.category-card {
+    background: white;
+    padding: 25px 10px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.category-icon {
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+/* Products */
+.featured {
+    padding: 45px 7%;
+    text-align: center;
+}
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000015;
+}
+
+.product-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.product-card h3 {
+    margin: 15px 0 10px;
+}
+
+.product-card p {
+    color: #e67e22;
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.view-btn {
+    display: inline-block;
+    background: #172554;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+/* Footer */
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 35px;
+}
+
+footer p {
+    margin-top: 10px;
+}
+
+/* Mobile Responsive */
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero {
+        padding: 55px 7%;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .search-section input {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .search-section button {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Smart<span>Shopping</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Products</a>
+        <a href="#footer">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Welcome to Smart Shopping!</h1>
+        <h2>Everything You Need in One Place</h2>
+        <p>
+            Discover amazing products, explore new collections
+            and enjoy a simple online shopping experience.
+            Shop your favourite products at affordable prices!
+        </p>
+        <a href="#products" class="shop-btn">Shop Now →</a>
+    </div>
+</section>
+
+<section class="search-section">
+    <h2>Find Your Favourite Products</h2>
+    <input type="text" id="searchInput"
+    placeholder="Search products...">
+    <button onclick="searchProduct()">Search</button>
+</section>
+
+<section class="categories" id="categories">
+    <h2>Shop By Categories</h2>
+
+    <div class="category-container">
+        <div class="category-card">
+            <div class="category-icon">📱</div>
+            <h3>Electronics</h3>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon">👗</div>
+            <h3>Fashion</h3>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon">⌚</div>
+            <h3>Accessories</h3>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon">🏠</div>
+            <h3>Home Products</h3>
+        </div>
+    </div>
+</section>
+
+<section class="featured" id="products">
+    <h2>Featured Products</h2>
+
+    <div class="product-container">
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Headphones">
+            <h3>Wireless Headphones</h3>
+            <p>₹1,499</p>
+            <a href="#products" class="view-btn">Explore</a>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Watch">
+            <h3>Smart Watch</h3>
+            <p>₹2,499</p>
+            <a href="#products" class="view-btn">Explore</a>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Shoes">
+            <h3>Sports Shoes</h3>
+            <p>₹1,999</p>
+            <a href="#products" class="view-btn">Explore</a>
+        </div>
+
+    </div>
+</section>
+
+<footer id="footer">
+    <h2>Smart Shopping</h2>
+    <p>Your Smart Way of Shopping Online!</p>
+    <p>Contact: smartshopping@gmail.com</p>
+    <p>© 2026 Smart Shopping. All Rights Reserved.</p>
+</footer>
+
+<script>
+function searchProduct() {
+    let search = document.getElementById("searchInput")
+    .value.toLowerCase();
+
+    let products = document.querySelectorAll(".product-card");
+
+    if (search === "") {
+        alert("Please enter a product name!");
+        return;
+    }
+
+    let found = false;
+
+    products.forEach(function(product) {
+        let name = product.querySelector("h3")
+        .innerText.toLowerCase();
+
+        if (name.includes(search)) {
+            product.style.display = "block";
+            found = true;
+        } else {
+            product.style.display = "none";
+        }
+    });
+
+    if (!found) {
+        alert("Product not found!");
+    }
+}
+</script>
+
+</body>
+</html>
